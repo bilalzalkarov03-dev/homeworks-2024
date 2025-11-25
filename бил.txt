@@ -1,0 +1,27 @@
+# Системные папки Windows
+AppData/
+Desktop.ini
+Thumbs.db
+
+# Временные файлы
+*.tmp
+*.log
+*.bak
+
+# Кэш Python
+__pycache__/
+*.pyc
+
+# IDE и редакторы
+.vscode/
+.idea/
+*.suo
+*.user
+*.swp
+
+# Node.js и другие большие папки
+node_modules/
+
+# Любые временные или скрытые файлы
+*.DS_Store
+*.lnk

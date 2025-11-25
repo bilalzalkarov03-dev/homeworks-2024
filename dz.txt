@@ -1,0 +1,47 @@
+import random
+import operator
+
+# Настройки игры
+player_hp = 5
+monsters = 15
+
+ops = {
+    '+': operator.add,
+    '-': operator.sub,
+    '*': operator.mul
+}
+
+print("Добро пожаловать в игру 'Математическое Приключение'!")
+print("Ты должен победить 15 монстров, решая примеры по математике.")
+print("У тебя есть 5 жизней. Ошибёшься — потеряешь жизнь.\n")
+
+for i in range(1, monsters + 1):
+    if player_hp <= 0:
+        print("Ты пал в бою... Игра окончена.")
+        break
+
+    if i == monsters:
+        print("\n⚔ Финальный БОСС выходит на арену! ⚔\n")
+        a, b = random.randint(10, 20), random.randint(10, 20)
+        op = random.choice(['+', '-', '*'])
+    else:
+        print(f"Монстр №{i} нападает!")
+        a, b = random.randint(1, 10), random.randint(1, 10)
+        op = random.choice(list(ops.keys()))
+
+    answer = ops[op](a, b)
+    try:
+        user = int(input(f"Реши пример: {a} {op} {b} = "))
+    except ValueError:
+        print("Это не число! Ты теряешь жизнь!")
+        player_hp -= 1
+        continue
+
+    if user == answer:
+        print("Верно! Монстр повержен!\n")
+    else:
+        print(f"Неверно! Правильный ответ был {answer}. Ты получил урон!\n")
+        player_hp -= 1
+
+if player_hp > 0:
+    print("🏆 Ты победил всех монстров и финального босса! Ты герой! 🏆")
